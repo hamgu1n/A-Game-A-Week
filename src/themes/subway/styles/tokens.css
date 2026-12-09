@@ -1,0 +1,79 @@
+/* Design tokens for the subway-signage theme. Components only use these
+   names, never raw colour or spacing values. */
+:root {
+  /* Base colours */
+  --ink: #111111; /* sign panels, dark text */
+  --ink-deep: #0a0a0a; /* countdown clock background */
+  --white: #ffffff;
+  --paper: #f4f3ef; /* page background */
+  --border: #dddddd; /* light panel border */
+  --muted: #666666; /* small grey labels (5.7:1 on white, passes AA) */
+  --sign-divider: rgb(255 255 255 / 0.25); /* thin line inside black signs */
+
+  /* Line colours: decorative only; they don't mean anything. */
+  --line-red: #ee352e;
+  --line-green: #00933c;
+  --line-purple: #b933ad;
+  --line-blue: #0039a6;
+  --line-orange: #ff6319;
+  --line-lime: #6cbe45;
+  --line-brown: #996633;
+  --line-yellow: #fccc0a;
+  --line-grey: #a7a9ac;
+
+  /* Text on each line colour, as in the spec. High-contrast mode changes
+     some of these (see the block at the bottom). */
+  --line-red-text: var(--white);
+  --line-green-text: var(--white);
+  --line-purple-text: var(--white);
+  --line-blue-text: var(--white);
+  --line-orange-text: var(--white);
+  --line-lime-text: var(--ink);
+  --line-brown-text: var(--white);
+  --line-yellow-text: var(--ink);
+  --line-grey-text: var(--ink);
+
+  /* Accent pieces */
+  --clock-text: #ffa51f; /* amber countdown text */
+  --clock-now: #ffd36b; /* the current row */
+  --notice-bg: var(--line-yellow);
+  --notice-text: var(--ink);
+
+  /* Buttons */
+  --button-bg: var(--line-red);
+  --button-text: var(--white);
+
+  /* Outline around player marks on white. Invisible by default. */
+  --mark-outline: transparent;
+
+  /* Shape */
+  --radius: 6px;
+  --rule-width: 2px; /* the white line near the top of every sign */
+  --rule-inset: 6px; /* its distance from the sign's top edge */
+
+  /* Spacing scale: pick from these instead of inventing new values. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Type */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking-tight: -0.03em; /* big titles */
+  --tracking-mono: 1px; /* small mono labels */
+}
+
+/* High-contrast mode, switched on in the Settings menu. It only overrides
+   tokens, so no component needs to know the mode exists. Every pair here
+   passes WCAG AA for normal-size text (4.5:1). */
+:root[data-contrast="high"] {
+  --line-red-text: var(--ink); /* white on red was 4.05:1, ink is 4.66:1 */
+  --line-green-text: var(--ink); /* 4.01 → 4.71 */
+  --line-orange-text: var(--ink); /* 2.98 → 6.34 */
+  --button-bg: #d52b24; /* darker red: white text 4.05 → 5.00 */
+  --mark-outline: var(--ink); /* blue and orange dots are ~2.1–2.6:1 on white */
+  --muted: #555555;
+}
