@@ -1,0 +1,72 @@
+/* container-type: inline-size makes this box a "container", so children can
+   use cqw units: 1cqw = 1% of this box's width. That's how the train knows
+   how far to drive (100cqw = all the way across), which a plain percentage
+   in translateX can't do: there, % means % of the train's own width. */
+.track {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 48px;
+  overflow: hidden; /* the train enters and leaves out of sight */
+}
+
+.train {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  animation: ride 7s linear infinite;
+}
+
+/* Drive from just off the left edge to just off the right edge in the
+   first 65% of the loop, then wait off-screen before the next one. */
+@keyframes ride {
+  0% {
+    transform: translateX(-170px);
+  }
+  65%,
+  100% {
+    transform: translateX(calc(100cqw + 10px));
+  }
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+
+.body {
+  fill: var(--train-body);
+}
+
+.stripe {
+  fill: var(--line-blue);
+}
+
+.window {
+  fill: var(--sign-bg);
+}
+
+.bullet {
+  fill: var(--line-red);
+}
+
+.light {
+  fill: var(--clock-now);
+}
+
+.wheel {
+  fill: var(--sign-bg);
+}
+
+/* Reduced motion: the train waits, parked in the middle. */
+@media (prefers-reduced-motion: reduce) {
+  .train {
+    animation: none;
+    transform: translateX(calc(50cqw - 80px));
+  }
+}

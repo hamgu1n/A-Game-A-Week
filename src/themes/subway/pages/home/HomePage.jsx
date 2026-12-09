@@ -78,7 +78,7 @@ export function HomePage() {
         </div>
       </main>
 
-      <BottomDock />
+      <BottomDock ticker />
     </div>
   );
 }

@@ -13,9 +13,10 @@ export function Ticker({ messages }) {
   const [paused, setPaused] = useState(false);
 
   // Scroll speed stays roughly constant however much text there is:
-  // more characters = a longer loop. About 0.18 s per character.
+  // more characters = a longer loop. Raise this to slow the ticker down.
+  const SECONDS_PER_CHARACTER = 0.32;
   const characters = messages.join("").length;
-  const duration = Math.max(20, characters * 0.18);
+  const duration = Math.max(30, characters * SECONDS_PER_CHARACTER);
 
   return (
     <section className={styles.ticker} aria-label="Service updates" data-paused={paused}>
