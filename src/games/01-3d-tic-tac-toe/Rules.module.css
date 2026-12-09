@@ -1,0 +1,20 @@
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 15px;
+}
+
+.rules h3 {
+  color: var(--muted);
+  margin-bottom: var(--space-1);
+}
+
+.rules ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.rules li + li {
+  margin-top: var(--space-1);
+}
