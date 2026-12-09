@@ -1,12 +1,12 @@
 import { SiteNav } from "../../components/SiteNav";
-import { gamesNewestFirst } from "../../../../data/games";
-import { paletteFor } from "../../data/palettes";
+import { GAMES } from "../../../../data/games";
+import { gamesNewestFirst, paletteFor } from "../../data/palettes";
 import { HeroTile } from "./HeroTile";
 import { GameGrid } from "./GameGrid";
 import styles from "./HomePage.module.css";
 
 export function HomePage() {
-  const games = gamesNewestFirst();
+  const games = gamesNewestFirst(GAMES);
   const latest = games[0];
 
   return (
