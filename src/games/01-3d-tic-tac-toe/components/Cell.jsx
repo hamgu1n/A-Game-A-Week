@@ -1,6 +1,7 @@
 import { DoubleSide } from "three";
 import { Edges } from "@react-three/drei";
 import { toCoords, SIZE } from "../logic";
+import { PLAYERS } from "../player";
 import { useState } from "react";
 
 const SPACING = 1.2;
@@ -20,12 +21,8 @@ export function Cell({
 
   const canPlay = !player && !gameOver;
   const showHover = hovered && canPlay;
-  const hoverColor = turn === "X" ? "blue" : "orange";
-
-  let markColor = null;
-  if (player) {
-    markColor = player === "X" ? "blue" : "orange";
-  }
+  const hoverColor = PLAYERS[turn].color;
+  const markColor = PLAYERS[player]?.color ?? null;
 
   let glow = "black";
   if (isInWinningLine) {

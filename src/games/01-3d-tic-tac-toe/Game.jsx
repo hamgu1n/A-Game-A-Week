@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { currentPlayer, emptyBoard, findWin, isLegalMove, play } from "./logic";
 import { Cell } from "./components/Cell";
+import { PLAYERS } from "./player";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
@@ -33,14 +34,12 @@ export default function Game() {
 
   let status;
 
-  if (winner === "X") {
-    status = "Blue wins!";
-  } else if (winner === "O") {
-    status = "Orange wins!";
+  if (winner) {
+    status = `${PLAYERS[winner].name} wins!`;
   } else if (isDraw) {
     status = "It's a draw!";
   } else {
-    status = turn === "X" ? "It's blue's turn..." : "It's orange's turn...";
+    status = `It's ${PLAYERS[turn].name}'s turn...`;
   }
 
   function handleClick(index) {
