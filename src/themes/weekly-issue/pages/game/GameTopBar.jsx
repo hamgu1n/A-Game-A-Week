@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { PillButton } from "../../components/PillButton";
 import { PillToggle } from "../../components/PillToggle";
 import { Tag } from "../../components/Tag";
-import { twoDigits } from "../../lib/format";
+import { twoDigits } from "../../../../lib/format";
 import styles from "./GameTopBar.module.css";
 
 export function GameTopBar({ game, soundOn, onToggleSound, onOpenRules }) {

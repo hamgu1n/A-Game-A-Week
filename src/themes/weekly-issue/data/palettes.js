@@ -27,3 +27,9 @@ export function paletteForWeek(week) {
 export function paletteFor(game) {
   return game.palette ?? paletteForWeek(game.week);
 }
+
+// Released games, newest first (the homepage hero shows the first one).
+// Only this theme uses it, so it lives here rather than in src/data/games.js.
+export function gamesNewestFirst(games) {
+  return games.filter((g) => g.status === "released").sort((a, b) => b.week - a.week);
+}

@@ -1,0 +1,65 @@
+.heading {
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+/* Layers in a 2-column grid: four layers become 2×2, reading L4 → L1. A
+   single column of four grids would make the panel very tall. */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.layer {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 2px;
+}
+
+.cell {
+  aspect-ratio: 1; /* square cells at whatever width the column gives them */
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+/* Winning cells get a light tint of the winning mark's colour. The cell
+   doesn't know which mark that is, so :has() looks at the dot inside it. */
+.highlight:has(.x) {
+  background: color-mix(in srgb, var(--x-color) 25%, transparent);
+}
+
+.highlight:has(.o) {
+  background: color-mix(in srgb, var(--o-color) 25%, transparent);
+}
+
+.dot {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  /* Invisible by default; dark in high-contrast mode, where it makes the
+     light blue and orange dots stand out on white. */
+  box-shadow: 0 0 0 1.5px var(--mark-outline);
+}
+
+.x {
+  background: var(--x-color);
+}
+
+.o {
+  background: var(--o-color);
+}
+
+.caption {
+  font-size: 10px;
+  color: var(--muted);
+}

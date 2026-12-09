@@ -41,3 +41,12 @@ describe("paletteFor", () => {
     expect(paletteFor({ week: 2 })).toBe("burgundy-velvet");
   });
 });
+
+describe("palette overrides in the shared games data", () => {
+  it("only uses palettes that exist", async () => {
+    const { GAMES } = await import("../../../data/games");
+    for (const game of GAMES) {
+      if (game.palette !== undefined) expect(PALETTES).toContain(game.palette);
+    }
+  });
+});

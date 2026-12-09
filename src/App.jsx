@@ -1,7 +1,9 @@
 import { Route, Routes } from "react-router";
-import { HomePage } from "./pages/home/HomePage";
-import { GamePage } from "./pages/game/GamePage";
-import { NotFound } from "./pages/NotFound";
+// Active theme. To switch back to the poster theme, see
+// src/themes/weekly-issue/README.md.
+import { HomePage } from "./themes/subway/pages/home/HomePage";
+import { GamePage } from "./themes/subway/pages/game/GamePage";
+import { NotFound } from "./themes/subway/pages/NotFound";
 
 export default function App() {
   return (

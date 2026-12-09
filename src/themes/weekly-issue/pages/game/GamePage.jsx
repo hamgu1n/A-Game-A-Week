@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { useParams } from "react-router";
-import { getGameBySlug } from "../../data/games";
+import { getGameBySlug } from "../../../../data/games";
 import { paletteFor } from "../../data/palettes";
 import { NotFound } from "../NotFound";
 import styles from "./GamePage.module.css";

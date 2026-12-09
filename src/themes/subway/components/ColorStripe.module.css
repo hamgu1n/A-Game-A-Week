@@ -1,0 +1,11 @@
+/* flex: 1 on every segment shares the width equally, however many there are. */
+.stripe {
+  display: flex;
+  height: 6px;
+  border-radius: var(--radius);
+  overflow: hidden; /* rounds the outer ends of the first and last segment */
+}
+
+.stripe > span {
+  flex: 1;
+}

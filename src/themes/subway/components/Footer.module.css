@@ -1,0 +1,39 @@
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--clock-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* margin-left: auto pushes the copyright to the far right of the row. */
+.copyright {
+  margin-left: auto;
+  font-size: 14px;
+}

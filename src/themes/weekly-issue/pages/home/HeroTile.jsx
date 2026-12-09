@@ -1,7 +1,7 @@
 import { Tile } from "../../components/Tile";
 import { PillButton } from "../../components/PillButton";
 import { paletteFor } from "../../data/palettes";
-import { twoDigits } from "../../lib/format";
+import { twoDigits } from "../../../../lib/format";
 import styles from "./HeroTile.module.css";
 
 // Big hero block for the newest game, in that game's own palette.

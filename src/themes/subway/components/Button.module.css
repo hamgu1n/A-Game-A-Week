@@ -1,0 +1,36 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-5);
+  border-radius: var(--radius);
+  /* Every variant has a 2px border (transparent when filled) so buttons are
+     the same size side by side. */
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 120ms;
+}
+
+.button:hover {
+  filter: brightness(0.92);
+}
+
+.filled {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.white {
+  background: var(--white);
+  color: var(--ink);
+}

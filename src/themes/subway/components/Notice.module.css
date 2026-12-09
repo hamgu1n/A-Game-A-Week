@@ -1,0 +1,11 @@
+.notice {
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  font-size: 15px;
+}
+
+.label {
+  margin-bottom: var(--space-1);
+}

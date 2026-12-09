@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* A flat circle shaded to look like a sphere: a radial gradient whose
+   bright centre sits up and to the left (30% 30%), like a highlight from a
+   light above. color-mix() makes the lighter and darker shades from the
+   one --sphere colour, so any player colour works. */
+.sphere {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--sphere) 40%, var(--sphere-light)),
+    var(--sphere) 45%,
+    color-mix(in srgb, var(--sphere) 55%, var(--sphere-shade))
+  );
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.detail {
+  font-size: 14px;
+}

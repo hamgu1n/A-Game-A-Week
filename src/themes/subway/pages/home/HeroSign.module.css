@@ -1,0 +1,33 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.title {
+  /* clamp(min, preferred, max): grows with the viewport, within limits. */
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--sign-divider);
+}
+
+/* Flex children stretch across by default; this keeps the button only as
+   wide as its text. */
+.play {
+  align-self: flex-start;
+}

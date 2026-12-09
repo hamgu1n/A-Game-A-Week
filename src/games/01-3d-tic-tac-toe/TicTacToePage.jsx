@@ -1,20 +1,21 @@
 import { useReducer, useState } from "react";
-import { PillButton } from "../../components/PillButton";
-import { paletteFor } from "../../data/palettes";
+import { SITE_NAME } from "../../config";
 import { twoDigits } from "../../lib/format";
-import { GameLayout } from "../../pages/game/GameLayout";
-import { GameTopBar } from "../../pages/game/GameTopBar";
-import { Stage } from "../../pages/game/Stage";
-import { StatusCard } from "../../pages/game/StatusCard";
-import { ScoreCard } from "../../pages/game/ScoreCard";
-import { LayersCard } from "../../pages/game/LayersCard";
+import { Button } from "../../themes/subway/components/Button";
+import { CountdownClock } from "../../themes/subway/components/CountdownClock";
+import { Notice } from "../../themes/subway/components/Notice";
+import { GameHeader } from "../../themes/subway/pages/game/GameHeader";
+import { GameLayout } from "../../themes/subway/pages/game/GameLayout";
+import { LayerMaps } from "../../themes/subway/pages/game/LayerMaps";
+import { Stage } from "../../themes/subway/pages/game/Stage";
+import { StatusCard } from "../../themes/subway/pages/game/StatusCard";
 import Game from "./Game";
-import { SIZE } from "./logic";
+import { LINES, SIZE } from "./logic";
 import { PLAYERS } from "./player";
 import { describeBoard, initialSession, sessionReducer } from "./session";
 import styles from "./TicTacToePage.module.css";
 
-// The sidebar's mini boards use the same colours as the 3D spheres.
+// The layer maps use the same colours as the 3D spheres.
 const MARK_COLORS = { X: PLAYERS.X.color, O: PLAYERS.O.color };
 
 // Week 01's page. This component owns the game state ("lifting state up"),
@@ -22,8 +23,7 @@ const MARK_COLORS = { X: PLAYERS.X.color, O: PLAYERS.O.color };
 // disagree.
 export default function TicTacToePage({ game }) {
   // useReducer(reducer, arg, init): React calls init(arg) once for the
-  // first state. Passing the function rather than calling it here avoids
-  // building a fresh empty board on every render only to throw it away.
+  // first state, instead of building a new empty board on every render.
   const [session, dispatch] = useReducer(sessionReducer, undefined, initialSession);
   const info = describeBoard(session.board);
 
@@ -38,13 +38,21 @@ export default function TicTacToePage({ game }) {
     { id: "flat", label: "2D view", pressed: view.flat },
   ];
 
+  // Highlight the winner's score, or whoever's turn it is.
+  const leader = info.winner ?? (info.gameOver ? null : info.turn);
+  const scoreRows = ["X", "O"].map((mark) => ({
+    id: mark,
+    label: `${PLAYERS[mark].name} · ${mark}`,
+    value: twoDigits(session.score[mark]),
+    highlight: mark === leader,
+  }));
+
   return (
     <GameLayout
-      palette={paletteFor(game)}
-      topBar={
+      header={
         <>
-          <title>{`Week ${twoDigits(game.week)} · ${game.title} · hamguin.click`}</title>
-          <GameTopBar
+          <title>{`Week ${twoDigits(game.week)} · ${game.title} · ${SITE_NAME}`}</title>
+          <GameHeader
             game={game}
             soundOn={soundOn}
             onToggleSound={() => setSoundOn((on) => !on)}
@@ -53,7 +61,8 @@ export default function TicTacToePage({ game }) {
       }
       stage={
         <Stage
-          label={`${SIZE}×${SIZE}×${SIZE} · drag to rotate`}
+          label={`${SIZE} × ${SIZE} × ${SIZE} cube · drag to rotate`}
+          hint={`${LINES.length} ways to win`}
           toggles={toggles}
           onToggle={(id) => setView((v) => ({ ...v, [id]: !v[id] }))}
         >
@@ -71,23 +80,23 @@ export default function TicTacToePage({ game }) {
       sidebar={
         <>
           <StatusCard {...statusText(info)} />
-          <ScoreCard
-            left={{ name: PLAYERS.X.name, mark: "X", score: session.score.X }}
-            right={{ name: PLAYERS.O.name, mark: "O", score: session.score.O }}
-          />
-          <LayersCard
+          <CountdownClock title="Score" rows={scoreRows} />
+          <LayerMaps
             board={session.board}
             size={SIZE}
             highlighted={info.winningLine}
             colors={MARK_COLORS}
           />
+          <Notice label="Tip">
+            Stuck? Turn on Spread layers to see into the middle of the cube.
+          </Notice>
           <div className={styles.actions}>
-            <PillButton onClick={() => dispatch({ type: "reset" })}>
-              {info.gameOver ? "Play again" : "Restart"} <span aria-hidden="true">▶</span>
-            </PillButton>
-            <PillButton variant="outline" to="/">
+            <Button onClick={() => dispatch({ type: "reset" })}>
+              {info.gameOver ? "Play again" : "Restart"} <span aria-hidden="true">→</span>
+            </Button>
+            <Button variant="outline" to="/">
               All games
-            </PillButton>
+            </Button>
           </div>
         </>
       }
@@ -95,12 +104,17 @@ export default function TicTacToePage({ game }) {
   );
 }
 
-// Turns the board description into the status card's three lines.
+// Turns the board description into the status card's content.
 function statusText({ winner, isDraw, turn, moveCount, gameOver }) {
   const label = `Move ${moveCount}${gameOver ? " · Game over" : ""}`;
 
   if (winner) {
-    return { label, title: `${PLAYERS[winner].name} wins`, detail: "Four in a row." };
+    return {
+      label,
+      title: `${PLAYERS[winner].name} wins`,
+      detail: "Four in a row.",
+      sphereColor: PLAYERS[winner].color,
+    };
   }
   if (isDraw) {
     return { label, title: "Draw", detail: "The cube is full and nobody got four." };
@@ -109,5 +123,6 @@ function statusText({ winner, isDraw, turn, moveCount, gameOver }) {
     label,
     title: `${PLAYERS[turn].name}'s turn`,
     detail: "Click an empty cell to place your mark.",
+    sphereColor: PLAYERS[turn].color,
   };
 }
