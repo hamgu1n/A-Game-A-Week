@@ -1,12 +1,31 @@
 /* Design tokens for the subway-signage theme. Components only use these
-   names, never raw colour or spacing values. */
+   names, never raw colour or spacing values.
+
+   Two layers of colour token:
+   - primitives (--ink, --white, --paper...) are raw colours. Only this file
+     uses them.
+   - semantic tokens (--page-bg, --surface, --sign-bg...) say what a colour
+     is FOR. Components only use these, so the light and dark themes are
+     just different values for the same names. */
 :root {
-  /* Base colours */
-  --ink: #111111; /* sign panels, dark text */
+  color-scheme: light; /* native scrollbars and form controls match the theme */
+
+  /* Primitives */
+  --ink: #111111;
   --ink-deep: #0a0a0a; /* countdown clock background */
   --white: #ffffff;
-  --paper: #f4f3ef; /* page background */
-  --border: #dddddd; /* light panel border */
+  --paper: #f4f3ef;
+  --border: #dddddd;
+
+  /* Semantic colours: light theme */
+  --page-bg: var(--paper);
+  --page-text: var(--ink);
+  --surface: var(--white); /* light panels: stage, layer maps, menus */
+  --surface-text: var(--ink);
+  --surface-border: var(--border);
+  --sign-bg: var(--ink); /* black signs look the same in both themes */
+  --sign-text: var(--white);
+  --sign-outline: transparent; /* only needed in dark mode, see below */
   --muted: #666666; /* small grey labels (5.7:1 on white, passes AA) */
   --sign-divider: rgb(255 255 255 / 0.25); /* thin line inside black signs */
   --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.15);
@@ -79,4 +98,29 @@
   --button-bg: #d52b24; /* darker red: white text 4.05 → 5.00 */
   --mark-outline: var(--ink); /* blue and orange dots are ~2.1–2.6:1 on white */
   --muted: #555555;
+}
+
+/* Dark theme. Set by the Settings menu, or by the OS setting when the menu
+   is on "System" (preferences.js turns that into data-theme="dark").
+   Contrast on the dark surface: text 12.8:1, muted labels 6.2:1, player
+   dots 5.7:1 and 7.1:1, so everything passes AA. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #1a1b1f;
+  --page-text: #ececec;
+  --surface: #25262c;
+  --surface-text: #ececec;
+  --surface-border: #3b3d45;
+  /* Black signs on a near-black page are only 1.1:1 apart, so they get a
+     faint outline to keep their shape. */
+  --sign-outline: #34353c;
+  --muted: #a4a6ad;
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+/* High contrast on top of dark: the light-theme overrides above darken
+   --muted and outline marks in ink, which would be wrong on a dark surface. */
+:root[data-theme="dark"][data-contrast="high"] {
+  --muted: #c8c9ce;
+  --mark-outline: var(--white);
 }
