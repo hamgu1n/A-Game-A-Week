@@ -6,8 +6,6 @@ import { useState } from "react";
 
 const SPACING = 1.2;
 const OFFSET = ((SIZE - 1) * SPACING) / 2;
-const LAYER_SPACING = SPACING * 1.5;
-const LAYER_OFFSET = ((SIZE - 1) * LAYER_SPACING) / 2;
 // The cell box is only 15% opaque, so its glow needs a boost to match the solid spheres.
 const BOX_GLOW_BOOST = 1.2;
 
@@ -18,7 +16,10 @@ export function Cell({
   turn,
   gameOver,
   isInWinningLine,
+  layerSpacing, // set by Game.jsx, which owns the normal/spread values
 }) {
+  // Centres the stack vertically around 0, whatever the spacing.
+  const layerOffset = ((SIZE - 1) * layerSpacing) / 2;
   let [hovered, setHovered] = useState(false);
 
   const canPlay = !player && !gameOver;
@@ -39,7 +40,7 @@ export function Cell({
     <group
       position={[
         x * SPACING - OFFSET,
-        z * LAYER_SPACING - LAYER_OFFSET,
+        z * layerSpacing - layerOffset,
         y * SPACING - OFFSET,
       ]}
     >

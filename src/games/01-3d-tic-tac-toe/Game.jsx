@@ -1,12 +1,13 @@
-import { useState } from "react";
-import { currentPlayer, emptyBoard, findWin, isLegalMove, play } from "./logic";
 import { Cell } from "./components/Cell";
-import { PLAYERS } from "./player";
 import "./Game.css";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
-export function Board({ board, onCellClick, turn, gameOver, winningLine }) {
+// How far apart the layers sit: normal, and with "Spread layers" on.
+const LAYER_SPACING = 1.8;
+const SPREAD_LAYER_SPACING = 3;
+
+export function Board({ board, onCellClick, turn, gameOver, winningLine, layerSpacing }) {
   return (
     <>
       {board.map((value, index) => (
@@ -17,6 +18,7 @@ export function Board({ board, onCellClick, turn, gameOver, winningLine }) {
           player={value}
           gameOver={gameOver}
           isInWinningLine={winningLine.includes(index)}
+          layerSpacing={layerSpacing}
           onClick={() => onCellClick(index)}
         />
       ))}
@@ -24,65 +26,39 @@ export function Board({ board, onCellClick, turn, gameOver, winningLine }) {
   );
 }
 
-export default function Game() {
-  const [board, setBoard] = useState(emptyBoard());
-  const turn = currentPlayer(board);
-  const win = findWin(board);
-  const winner = win?.player ?? null;
-  const winningLine = win?.line ?? [];
-  const isFull = board.every((cell) => cell !== null);
-  const isDraw = !winner && isFull;
-
-  let status;
-  let statusPlayer;
-
-  if (winner) {
-    statusPlayer = PLAYERS[winner];
-    status = `${statusPlayer.name} wins!`;
-  } else if (isDraw) {
-    status = "It's a draw!";
-  } else {
-    statusPlayer = PLAYERS[turn];
-    status = `It's ${statusPlayer.name}'s turn...`;
-  }
-
-  function handleClick(index) {
-    if (!isLegalMove(board, index)) {
-      return;
-    }
-
-    setBoard(play(board, index));
-  }
-
+// The 3D view only. It holds no game state: the page owns the state (see
+// TicTacToePage.jsx) and passes it in, so the sidebar and this view always
+// show the same board.
+export default function Game({
+  board,
+  turn,
+  winningLine,
+  gameOver,
+  onCellClick,
+  autoRotate = false,
+  spreadLayers = false,
+}) {
   return (
-    <>
-      <title>3D Tic-Tac-Toe</title>
-      <div className="hud" style={{ "--player-color": statusPlayer?.color }}>
-        <h1>3D Tic-Tac-Toe</h1>
-        <p>{status}</p>
-        {(winner || isDraw) && (
-          <button onClick={() => setBoard(emptyBoard())}>Reset Board</button>
-        )}
-      </div>
-      <div className="scene">
-        <Canvas camera={{ position: [8, 8, 8], fov: 50 }}>
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[5, 10, 5]} intensity={2.5} />
-          <OrbitControls
-            rotateSpeed={2}
-            enablePan={false}
-            minDistance={5}
-            maxDistance={20}
-          />
-          <Board
-            board={board}
-            onCellClick={handleClick}
-            turn={turn}
-            winningLine={winningLine}
-            gameOver={Boolean(winner) || isDraw}
-          />
-        </Canvas>
-      </div>
-    </>
+    <div className="scene">
+      <Canvas camera={{ position: [8, 8, 8], fov: 50 }}>
+        <ambientLight intensity={0.8} />
+        <directionalLight position={[5, 10, 5]} intensity={2.5} />
+        <OrbitControls
+          rotateSpeed={2}
+          enablePan={false}
+          minDistance={5}
+          maxDistance={20}
+          autoRotate={autoRotate}
+        />
+        <Board
+          board={board}
+          onCellClick={onCellClick}
+          turn={turn}
+          winningLine={winningLine}
+          gameOver={gameOver}
+          layerSpacing={spreadLayers ? SPREAD_LAYER_SPACING : LAYER_SPACING}
+        />
+      </Canvas>
+    </div>
   );
 }

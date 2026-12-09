@@ -1,16 +1,7 @@
+/* Fill whatever box the page puts the game in (the Stage slot). The Canvas
+   then sizes itself to this div. 100% means "my parent's size"; the old
+   100vw/100vh meant "the whole window". */
 .scene {
-  width: 100vw;
-  height: 100vh;
-}
-
-.hud {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1;
-}
-
-.hud p {
-  color: var(--player-color, #eee);
-  transition: color 200ms;
+  width: 100%;
+  height: 100%;
 }
