@@ -8,12 +8,19 @@ export const PALETTES = [
   "neon-ink", // 5
 ];
 
+// Week 1 starts the rotation here; later weeks walk forward through PALETTES.
+const FIRST_WEEK_INDEX = PALETTES.indexOf("neon-ink");
+
 // Which palette a week gets by default. Rotation: week 1 → palette 5,
 // week 2 → palette 1, then 2, 3, 4, 5, 1, ... forever.
-// TODO: yours to write, test-first. See palettes.test.js.
-// eslint-disable-next-line no-unused-vars
 export function paletteForWeek(week) {
-  return "neon-ink"; // placeholder so the site renders until you write it
+  if (!Number.isInteger(week) || week < 1) {
+    throw new RangeError(`Expected a positive whole number (${week})`);
+  }
+
+  // week - 1 = weeks since week 1 (0, 1, 2, ...). It can't be negative after
+  // the check above, so % always lands on a valid index.
+  return PALETTES[(FIRST_WEEK_INDEX + week - 1) % PALETTES.length];
 }
 
 // The palette a game actually uses: its own override if set, else the rotation.
