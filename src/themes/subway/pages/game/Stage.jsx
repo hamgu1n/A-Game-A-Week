@@ -8,7 +8,7 @@ import styles from "./Stage.module.css";
 // label:    small grey text, top-left
 // hint:     small grey text, bottom-right
 // toggles sit top-right on desktop and along the bottom on phones
-// toggles:  [{ id, label, pressed }]
+// toggles:  [{ id, label, pressed, disabled? }]
 // onToggle: called with a toggle's id when it's clicked
 export function Stage({ label, hint, toggles = [], onToggle, children }) {
   return (
@@ -25,6 +25,7 @@ export function Stage({ label, hint, toggles = [], onToggle, children }) {
             <ToggleButton
               key={toggle.id}
               pressed={toggle.pressed}
+              disabled={toggle.disabled}
               onClick={() => onToggle?.(toggle.id)}
             >
               {toggle.label}

@@ -16,3 +16,9 @@
   background: var(--toggle-fg, var(--surface-text));
   color: var(--toggle-bg, var(--surface));
 }
+
+/* Disabled: faded and not clickable, e.g. Rotate while the 2D view is on. */
+.toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
