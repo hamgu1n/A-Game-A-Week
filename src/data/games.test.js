@@ -22,6 +22,12 @@ describe("GAMES data", () => {
     }
   });
 
+  it("gives every game a Page to render", () => {
+    for (const game of GAMES) {
+      expect(game.Page, game.slug).toBeDefined();
+    }
+  });
+
   it("only overrides with palettes that exist", () => {
     for (const game of GAMES) {
       if (game.palette !== undefined) {
