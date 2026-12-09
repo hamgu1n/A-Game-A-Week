@@ -71,6 +71,9 @@
   /* Outline around player marks on white. Invisible by default. */
   --mark-outline: transparent;
 
+  /* Layout */
+  --page-max: 1440px; /* widest the page content gets on big screens */
+
   /* Shape */
   --radius: 6px;
   --rule-width: 2px; /* the white line near the top of every sign */

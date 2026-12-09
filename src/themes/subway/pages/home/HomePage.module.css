@@ -1,5 +1,5 @@
 .page {
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: var(--space-4);
   display: flex;
@@ -46,8 +46,24 @@
   gap: var(--space-5);
 }
 
+/* The left column (hero + nine cards) is much taller than the right, so the
+   right column sticks just below the top of the screen and stays in view
+   while the cards scroll past. This only works because .main uses
+   align-items: start: otherwise the grid would stretch this column to the
+   left column's height, and a column that already fills its space has
+   nowhere to stick. */
+.secondary {
+  position: sticky;
+  top: var(--space-4);
+}
+
 @media (max-width: 800px) {
   .main {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked on mobile: nothing beside it to stay next to. */
+  .secondary {
+    position: static;
   }
 }
