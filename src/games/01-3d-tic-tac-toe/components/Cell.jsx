@@ -6,8 +6,14 @@ import { useState } from "react";
 
 const SPACING = 1.2;
 const OFFSET = ((SIZE - 1) * SPACING) / 2;
-// The cell box is only 15% opaque, so its glow needs a boost to match the solid spheres.
-const BOX_GLOW_BOOST = 1.2;
+// Cell look, tuned for the white stage. On white, a faint dark tint gives
+// the boxes some volume, and the edges do most of the work of showing the grid.
+const BOX_COLOR = "#111111";
+const BOX_OPACITY = 0.04; // empty, not hovered
+// Hovered or winning: opaque enough that the player's colour reads as a
+// tint against white. (On the old dark background, glow did this job.)
+const ACTIVE_BOX_OPACITY = 0.3;
+const EDGE_COLOR = "#b5b5b5";
 
 export function Cell({
   player = null,
@@ -62,15 +68,15 @@ export function Cell({
       >
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial
-          color="lightgray"
+          color={glowPlayer?.color ?? BOX_COLOR}
           transparent
-          opacity={0.15}
+          opacity={glowPlayer ? ACTIVE_BOX_OPACITY : BOX_OPACITY}
           depthWrite={false}
           emissive={glowPlayer?.color ?? "black"}
-          emissiveIntensity={(glowPlayer?.glowIntensity ?? 0) * BOX_GLOW_BOOST}
+          emissiveIntensity={glowPlayer?.glowIntensity ?? 0}
           side={DoubleSide}
         />
-        <Edges color={showHover ? hoverColor : "#555"} />
+        <Edges color={showHover ? hoverColor : EDGE_COLOR} />
       </mesh>
 
       {player && (
