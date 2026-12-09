@@ -9,10 +9,18 @@
 }
 
 .brand {
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: var(--tracking-tight);
-  text-decoration: none;
+  display: block;
+  line-height: 0; /* stops an inline image leaving a text-line gap below it */
+}
+
+/* Set the height only; the width follows the SVG's aspect ratio. The file
+   has a 28-unit empty border around the artwork (out of 160 tall), about
+   10px at this size, so negative margins trim it and the penguin lines up
+   with the header's padding instead of floating inside it. */
+.logo {
+  height: 60px;
+  width: auto;
+  margin: -10px 0 -10px -10px;
 }
 
 .nav {

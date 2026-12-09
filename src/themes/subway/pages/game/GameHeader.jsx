@@ -14,7 +14,12 @@ export function GameHeader({ game, soundOn, onToggleSound, onOpenRules }) {
       start={
         <>
           <Link to="/" className={styles.back}>
-            <span aria-hidden="true">←</span> {SITE_NAME}
+            <span aria-hidden="true">←</span>
+            {/* Files in public/ are served from the site root, so the path
+                is just /icon.svg. alt="" marks it as decorative: the text
+                next to it already names the link. */}
+            <img src="/icon.svg" alt="" className={styles.icon} />
+            {SITE_NAME}
           </Link>
           <span className={styles.game}>
             <Bullet week={game.week} size={36} />
