@@ -7,6 +7,7 @@ import styles from "./Stage.module.css";
 //
 // label:    small grey text, top-left
 // hint:     small grey text, bottom-right
+// toggles sit top-right on desktop and along the bottom on phones
 // toggles:  [{ id, label, pressed }]
 // onToggle: called with a toggle's id when it's clicked
 export function Stage({ label, hint, toggles = [], onToggle, children }) {
@@ -14,9 +15,11 @@ export function Stage({ label, hint, toggles = [], onToggle, children }) {
     <Panel as="section" className={styles.stage} aria-label={label}>
       <div className={styles.slot}>{children ?? <EmptySlot />}</div>
 
-      <p className={`mono-label ${styles.label}`}>{label}</p>
-
-      <div className={styles.bottom}>
+      {/* Desktop: one row across the top, label left and toggles right,
+          where they're in view without scrolling. Phones: the CSS moves the
+          toggles to the bottom, within thumb reach. */}
+      <div className={styles.top}>
+        <p className={`mono-label ${styles.label}`}>{label}</p>
         <div className={styles.toggles}>
           {toggles.map((toggle) => (
             <ToggleButton
@@ -28,8 +31,9 @@ export function Stage({ label, hint, toggles = [], onToggle, children }) {
             </ToggleButton>
           ))}
         </div>
-        {hint && <p className={`mono-label ${styles.hint}`}>{hint}</p>}
       </div>
+
+      {hint && <p className={`mono-label ${styles.hint}`}>{hint}</p>}
     </Panel>
   );
 }
