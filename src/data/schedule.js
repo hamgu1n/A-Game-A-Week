@@ -1,5 +1,6 @@
 // Release-schedule helpers. Every function takes `today` as an argument
 // instead of calling new Date() itself, so tests can pick any date.
+import { twoDigits } from "../lib/format";
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -43,4 +44,23 @@ export function currentGame(games) {
 // Upcoming games, soonest first.
 export function upcomingGames(games) {
   return games.filter((g) => g.status === "upcoming").sort((a, b) => a.week - b.week);
+}
+
+// Lines for the bottom ticker: what's playing now and what's coming next.
+export function tickerMessages(games, today, { upcomingCount = 3 } = {}) {
+  const current = currentGame(games);
+  const messages = [];
+
+  if (current) {
+    messages.push(`Now playing · Week ${twoDigits(current.week)} · ${current.title}`);
+  }
+
+  for (const game of upcomingGames(games).slice(0, upcomingCount)) {
+    const eta = etaLabel(game.releaseDate, today);
+    const when = eta === "DELAYED" ? "delayed" : `in ${eta.toLowerCase()}`;
+    messages.push(`Week ${twoDigits(game.week)} · ${game.title} · ${when}`);
+  }
+
+  messages.push("A new game every week");
+  return messages;
 }

@@ -1,4 +1,4 @@
-import { Footer } from "../../components/Footer";
+import { BottomDock } from "../../components/BottomDock";
 import styles from "./GameLayout.module.css";
 
 // Reusable game-page frame. It only arranges slots; each game decides what
@@ -16,7 +16,7 @@ export function GameLayout({ header, stage, sidebar }) {
           {sidebar}
         </aside>
       </main>
-      <Footer />
+      <BottomDock />
     </div>
   );
 }

@@ -1,0 +1,20 @@
+/* position: sticky rather than fixed. A fixed element leaves the page
+   flow, so content would slide underneath it and the last part of the page
+   could never be scrolled into view without extra padding. A sticky
+   element keeps its place in the flow (the page reserves room for it) but
+   sticks to the viewport's bottom edge (bottom: 0) while the page scrolls
+   behind it. It needs a parent taller than the screen to stick within:
+   the page wrapper, which is at least 100dvh. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 10; /* above the game canvas and cards */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  /* Paper background and top/bottom padding, so content scrolling behind
+     doesn't show through the gaps around the ticker and footer. */
+  background: var(--paper);
+  padding: var(--space-2) 0 var(--space-2);
+  margin-bottom: calc(-1 * var(--space-4)); /* cancel the page's bottom padding */
+}

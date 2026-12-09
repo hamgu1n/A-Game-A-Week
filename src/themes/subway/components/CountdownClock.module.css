@@ -49,22 +49,3 @@
 .highlight {
   color: var(--clock-now);
 }
-
-.blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* step-end jumps straight between visible and hidden, with no fade, like
-   an LED sign. */
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Respect the OS "reduce motion" setting: no blinking. */
-@media (prefers-reduced-motion: reduce) {
-  .blink {
-    animation: none;
-  }
-}

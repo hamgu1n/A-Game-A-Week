@@ -7,7 +7,7 @@ import { SITE_NAME } from "../../../../config";
 import { GAMES } from "../../../../data/games";
 import { currentGame, etaLabel, parseDate, upcomingGames } from "../../../../data/schedule";
 import { CountdownClock } from "../../components/CountdownClock";
-import { Footer } from "../../components/Footer";
+import { BottomDock } from "../../components/BottomDock";
 import { Notice } from "../../components/Notice";
 import { SignHeader } from "../../components/SignHeader";
 import { GameGrid } from "./GameGrid";
@@ -31,7 +31,6 @@ export function HomePage() {
       label: current.title,
       value: "NOW",
       highlight: true,
-      blink: true,
     },
     ...upcoming.map((g) => ({
       id: g.slug,
@@ -79,7 +78,7 @@ export function HomePage() {
         </div>
       </main>
 
-      <Footer />
+      <BottomDock />
     </div>
   );
 }

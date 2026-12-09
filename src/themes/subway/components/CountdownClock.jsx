@@ -3,10 +3,9 @@ import styles from "./CountdownClock.module.css";
 
 // Amber platform-clock panel: a title and a list of rows.
 //
-// rows: [{ id, label, value, week?, highlight?, blink? }]
+// rows: [{ id, label, value, week?, highlight? }]
 //   week       optional; shows that week's bullet at the start of the row
 //   highlight  brighter amber, for the current item
-//   blink      makes `value` blink (e.g. "NOW"); off for reduced motion
 export function CountdownClock({ title, rows }) {
   return (
     <section className={styles.clock} aria-label={title}>
@@ -18,7 +17,7 @@ export function CountdownClock({ title, rows }) {
               {row.week !== undefined && <Bullet week={row.week} size={24} />}
             </span>
             <span className={styles.label}>{row.label}</span>
-            <span className={`${styles.value} ${row.blink ? styles.blink : ""}`}>{row.value}</span>
+            <span className={styles.value}>{row.value}</span>
           </li>
         ))}
       </ol>
