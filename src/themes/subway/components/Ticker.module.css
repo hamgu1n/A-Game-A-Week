@@ -1,0 +1,99 @@
+.ticker {
+  display: flex;
+  align-items: stretch;
+  background: var(--ink-deep);
+  color: var(--clock-text);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  overflow: hidden; /* the rounded corners clip the moving text */
+}
+
+.pause {
+  flex: none;
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: none;
+  border-right: 1px solid currentColor;
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pause:hover {
+  color: var(--clock-now);
+}
+
+/* The window the text slides through. min-width: 0 lets this flex child
+   be narrower than the (very wide) track inside it. */
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* width: max-content makes the track as wide as both copies laid out in a
+   line, so translateX(-50%) is exactly one copy. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--duration) linear infinite;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Paused by the button, by hovering, or by tabbing into the ticker. */
+.ticker[data-paused="true"] .track,
+.ticker:hover .track,
+.ticker:focus-within .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+/* A square "dot" after every message, including the last, so the gap
+   where the two copies meet matches the gaps between messages. */
+.item::after {
+  content: "■";
+  padding: 0 var(--space-5);
+  color: var(--clock-now);
+}
+
+/* Reduced motion: no scrolling, no duplicate, and messages wrap onto
+   extra lines instead of being cut off. Nothing moves, so no pause button. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: auto;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    padding: 0 var(--space-4);
+  }
+
+  .copy,
+  .pause {
+    display: none;
+  }
+
+  .item::after {
+    padding: 0 var(--space-3);
+  }
+}
