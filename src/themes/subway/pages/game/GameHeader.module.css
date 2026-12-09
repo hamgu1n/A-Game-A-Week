@@ -13,7 +13,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1.5px var(--white);
+  box-shadow: 0 0 0 1.5px var(--sign-text);
 }
 
 .back:hover {

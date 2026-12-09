@@ -1,8 +1,8 @@
 .sign {
   position: relative; /* anchors the ::before rule below */
   display: block;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--sign-bg);
+  color: var(--sign-text);
   border-radius: var(--radius);
   /* Extra top padding so content starts below the white rule. */
   padding: calc(var(--rule-inset) + var(--rule-width) + var(--space-4)) var(--space-5)
@@ -20,5 +20,5 @@
   left: 0;
   right: 0;
   height: var(--rule-width);
-  background: var(--white);
+  background: var(--sign-text);
 }

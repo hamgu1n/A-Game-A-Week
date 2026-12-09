@@ -28,7 +28,7 @@
   aspect-ratio: 1; /* square cells at whatever width the column gives them */
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--surface-border);
   border-radius: 3px;
 }
 

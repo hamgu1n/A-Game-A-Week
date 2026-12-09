@@ -13,8 +13,8 @@ body,
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-bg);
+  color: var(--page-text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
@@ -42,7 +42,7 @@ button {
 :focus-visible {
   outline: 3px solid var(--line-blue);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--white);
+  box-shadow: 0 0 0 2px var(--surface);
 }
 
 /* Small uppercase labels: "MOVE 11 · GAME OVER", "NOW BOARDING". */
