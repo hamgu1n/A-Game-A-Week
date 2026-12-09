@@ -1,4 +1,8 @@
 import { Link } from "react-router";
+// Importing an asset gives its final URL. Vite copies the file into the
+// build with a content hash in the name, so browsers can cache it forever
+// and still get the new version when the file changes.
+import logoOnDark from "../../../../assets/logo-on-dark.svg";
 import { SITE_NAME } from "../../../../config";
 import { GAMES } from "../../../../data/games";
 import { currentGame, etaLabel, parseDate, upcomingGames } from "../../../../data/schedule";
@@ -45,7 +49,8 @@ export function HomePage() {
       <SignHeader
         start={
           <Link to="/" className={styles.brand}>
-            {SITE_NAME}
+            {/* The alt text is the link's accessible name. */}
+            <img src={logoOnDark} alt={SITE_NAME} className={styles.logo} />
           </Link>
         }
         end={
