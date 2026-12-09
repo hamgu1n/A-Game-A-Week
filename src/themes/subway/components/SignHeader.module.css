@@ -22,7 +22,28 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
+}
+
+/* The left side stays on one line; min-width: 0 lets it shrink (so a long
+   title wraps inside it) instead of forcing the header wider. */
+.start {
+  min-width: 0;
+}
+
+/* margin-left: auto keeps the right side on the right. Without it, when
+   the header wraps on a narrow screen, the right side lands on the left of
+   the second line, under the title. */
+.end {
+  margin-left: auto;
   flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .start,
+  .end {
+    gap: var(--space-3);
+  }
 }
 
 /* Text links and link-style buttons in the header. */

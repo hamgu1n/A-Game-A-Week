@@ -32,3 +32,21 @@
   line-height: 1.1;
   letter-spacing: var(--tracking-tight);
 }
+
+/* Phones: the back link becomes just "← 🐧". The text uses the same
+   technique as .visually-hidden (not display: none, which would also hide
+   it from screen readers and leave the link with no name). */
+@media (max-width: 600px) {
+  .backText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .game {
+    min-width: 0; /* lets a long title wrap instead of overflowing */
+  }
+}
