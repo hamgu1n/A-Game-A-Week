@@ -19,7 +19,9 @@ export function GameHeader({ game, soundOn, onToggleSound, onOpenRules }) {
                 is just /icon.svg. alt="" marks it as decorative: the text
                 next to it already names the link. */}
             <img src="/icon.svg" alt="" className={styles.icon} />
-            {SITE_NAME}
+            {/* Hidden on phones to save room, but only visually: screen
+                readers still get the link's name. */}
+            <span className={styles.backText}>{SITE_NAME}</span>
           </Link>
           <span className={styles.game}>
             <Bullet week={game.week} size={36} />
