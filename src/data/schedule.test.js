@@ -3,6 +3,7 @@ import {
   currentGame,
   daysBetween,
   etaLabel,
+  formatDay,
   parseDate,
   tickerMessages,
   upcomingGames,
@@ -103,5 +104,11 @@ describe("tickerMessages", () => {
 
   it("still has something to show with no games", () => {
     expect(tickerMessages([], today)).toEqual(["A new game every week"]);
+  });
+});
+
+describe("formatDay", () => {
+  it("formats a release date for display", () => {
+    expect(formatDay("2026-12-14")).toBe("Mon, Dec 14");
   });
 });

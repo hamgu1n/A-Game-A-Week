@@ -16,6 +16,15 @@ export function parseDate(iso) {
   return new Date(year, month - 1, day); // months count from 0 in JS Dates
 }
 
+// "2026-12-14" → "Mon, Dec 14"
+export function formatDay(iso) {
+  return parseDate(iso).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 // Whole calendar days from one date to another (negative if `to` is earlier).
 // Converting both to UTC midnight first means daylight-saving changes
 // (days with 23 or 25 hours) can't produce a fraction.

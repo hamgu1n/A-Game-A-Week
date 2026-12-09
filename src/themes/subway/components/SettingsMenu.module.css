@@ -1,3 +1,28 @@
+/* The gear button. line-height: 0 stops the inline SVG from sitting on a
+   text baseline with a gap under it, so it centres properly in the header. */
+.gear {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.gear svg {
+  transition: transform 300ms;
+}
+
+/* A small turn on hover, and while the menu is open. :has() checks the
+   whole header for an open popover, since the menu isn't inside the button. */
+.gear:hover svg,
+header:has(.menu:popover-open) .gear svg {
+  transform: rotate(60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear svg {
+    transition: none;
+  }
+}
+
 /* An open popover sits in the browser's "top layer", above all page
    content, and is centred by default. Fixed positioning pins it under the
    header's right edge instead. margin: 0 removes the default centring. */

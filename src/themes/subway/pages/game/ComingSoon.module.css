@@ -1,0 +1,29 @@
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--sign-divider);
+}
+
+/* Amber, like the countdown clock. */
+.eta {
+  color: var(--clock-text);
+}

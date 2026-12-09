@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import logoOnDark from "../../../../assets/logo-on-dark.svg";
 import { SITE_NAME } from "../../../../config";
 import { GAMES } from "../../../../data/games";
-import { currentGame, etaLabel, parseDate, upcomingGames } from "../../../../data/schedule";
+import { currentGame, etaLabel, formatDay, upcomingGames } from "../../../../data/schedule";
 import { CountdownClock } from "../../components/CountdownClock";
 import { BottomDock } from "../../components/BottomDock";
 import { Notice } from "../../components/Notice";
@@ -81,13 +81,4 @@ export function HomePage() {
       <BottomDock />
     </div>
   );
-}
-
-// "2026-12-14" → "Mon, Dec 14"
-function formatDay(iso) {
-  return parseDate(iso).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
 }
