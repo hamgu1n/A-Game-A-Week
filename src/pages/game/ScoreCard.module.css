@@ -1,0 +1,25 @@
+.card {
+  padding: 18px 20px;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline; /* lines the small names up with the big digits' text baseline */
+  gap: 4px 8px;
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.side {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.digits {
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}

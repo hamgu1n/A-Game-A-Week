@@ -1,0 +1,18 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  /* Uppercase is a visual choice, so it lives in CSS. The text itself stays
+     "X wins", which screen readers read naturally. */
+  text-transform: uppercase;
+}
+
+.detail {
+  font-size: 14px;
+}
