@@ -33,13 +33,16 @@ export default function Game() {
   const isDraw = !winner && isFull;
 
   let status;
+  let statusPlayer;
 
   if (winner) {
-    status = `${PLAYERS[winner].name} wins!`;
+    statusPlayer = PLAYERS[winner];
+    status = `${statusPlayer.name} wins!`;
   } else if (isDraw) {
     status = "It's a draw!";
   } else {
-    status = `It's ${PLAYERS[turn].name}'s turn...`;
+    statusPlayer = PLAYERS[turn];
+    status = `It's ${statusPlayer.name}'s turn...`;
   }
 
   function handleClick(index) {
@@ -53,7 +56,7 @@ export default function Game() {
   return (
     <>
       <title>3D Tic-Tac-Toe</title>
-      <div className="hud">
+      <div className="hud" style={{ "--player-color": statusPlayer?.color }}>
         <h1>3D Tic-Tac-Toe</h1>
         <p>{status}</p>
         {(winner || isDraw) && (
