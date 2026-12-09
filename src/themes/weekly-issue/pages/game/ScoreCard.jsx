@@ -1,5 +1,5 @@
 import { Tile } from "../../components/Tile";
-import { twoDigits } from "../../lib/format";
+import { twoDigits } from "../../../../lib/format";
 import styles from "./ScoreCard.module.css";
 
 // left / right: { name, mark, score }, e.g. { name: "You", mark: "X", score: 3 }

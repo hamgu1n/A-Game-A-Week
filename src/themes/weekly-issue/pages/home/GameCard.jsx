@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Tile } from "../../components/Tile";
 import { paletteFor } from "../../data/palettes";
-import { twoDigits } from "../../lib/format";
+import { twoDigits } from "../../../../lib/format";
 import styles from "./GameCard.module.css";
 
 // One card in the grid. It sets its OWN data-palette, which overrides the

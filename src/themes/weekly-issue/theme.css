@@ -1,0 +1,11 @@
+/* Global entry point for the "Weekly Issue" poster theme (archived). */
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+@import "./styles/tokens.css";
+@import "./styles/palettes.css";
+@import "./styles/base.css";

@@ -1,5 +1,5 @@
 import { SiteNav } from "../../components/SiteNav";
-import { gamesNewestFirst } from "../../data/games";
+import { gamesNewestFirst } from "../../../../data/games";
 import { paletteFor } from "../../data/palettes";
 import { HeroTile } from "./HeroTile";
 import { GameGrid } from "./GameGrid";
