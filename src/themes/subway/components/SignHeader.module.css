@@ -1,0 +1,42 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* on narrow screens the right side drops below */
+  gap: var(--space-3) var(--space-5);
+  padding-top: calc(var(--rule-inset) + var(--rule-width) + var(--space-3));
+  padding-bottom: var(--space-3);
+  /* Toggle buttons inside the header draw white-on-black (see ToggleButton). */
+  --toggle-fg: var(--white);
+  --toggle-bg: var(--ink);
+}
+
+.start,
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Text links and link-style buttons in the header. */
+.end a,
+.end button:not([aria-pressed]) {
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.end a:hover,
+.end button:not([aria-pressed]):hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,13 @@
+.bullet {
+  display: inline-grid;
+  place-items: center; /* centres the number both ways */
+  flex: none; /* never squash the circle when space is tight */
+  width: var(--bullet-size);
+  height: var(--bullet-size);
+  border-radius: 50%;
+  font-weight: 700;
+  /* Number scales with the circle: about 42% of its diameter. */
+  font-size: calc(var(--bullet-size) * 0.42);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}

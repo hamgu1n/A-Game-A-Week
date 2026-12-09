@@ -1,0 +1,18 @@
+/* --toggle-fg / --toggle-bg let the surrounding area pick the colours:
+   black-on-white by default, and the header sets them to white-on-black.
+   "On" just swaps the two. */
+.toggle {
+  padding: 5px var(--space-3);
+  border-radius: var(--radius);
+  border: 2px solid var(--toggle-fg, var(--ink));
+  background: transparent;
+  color: var(--toggle-fg, var(--ink));
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--toggle-fg, var(--ink));
+  color: var(--toggle-bg, var(--white));
+}

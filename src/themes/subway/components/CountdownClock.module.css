@@ -1,0 +1,70 @@
+.clock {
+  background: var(--ink-deep);
+  color: var(--clock-text);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 700;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid currentColor;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Three columns: bullet | label | value. The bullet column is a fixed 24px
+   even when a row has no bullet, so labels line up in every row. The label
+   takes the rest; minmax(0, 1fr) lets long titles shrink and truncate
+   instead of pushing the value off the panel. */
+.row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis; /* "GRAVITY-FLIP TET…" instead of wrapping */
+  white-space: nowrap;
+}
+
+.value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.highlight {
+  color: var(--clock-now);
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* step-end jumps straight between visible and hidden, with no fade, like
+   an LED sign. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Respect the OS "reduce motion" setting: no blinking. */
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}

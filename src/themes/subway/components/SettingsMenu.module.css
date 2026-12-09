@@ -1,0 +1,40 @@
+/* An open popover sits in the browser's "top layer", above all page
+   content, and is centred by default. Fixed positioning pins it under the
+   header's right edge instead. margin: 0 removes the default centring. */
+.menu {
+  position: fixed;
+  inset: 64px var(--space-4) auto auto; /* top, right, bottom, left */
+  margin: 0;
+  width: min(280px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-4);
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+
+.heading {
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.option input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.hint {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}

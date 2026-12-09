@@ -1,0 +1,24 @@
+.sign {
+  position: relative; /* anchors the ::before rule below */
+  display: block;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius);
+  /* Extra top padding so content starts below the white rule. */
+  padding: calc(var(--rule-inset) + var(--rule-width) + var(--space-4)) var(--space-5)
+    var(--space-5);
+  text-decoration: none;
+}
+
+/* The signature detail: a thin white line a few pixels below the top edge,
+   across the full width. A pseudo-element keeps it out of the markup, so
+   every sign gets it without extra HTML. */
+.sign::before {
+  content: "";
+  position: absolute;
+  top: var(--rule-inset);
+  left: 0;
+  right: 0;
+  height: var(--rule-width);
+  background: var(--white);
+}
