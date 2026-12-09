@@ -28,13 +28,15 @@
   gap: var(--space-4);
 }
 
-/* Two columns: content (3 parts) and the clock column (2 parts), so the
-   left side is about 60% of the width. minmax(0, ...) lets a column shrink
-   below its content's natural width instead of overflowing. */
+/* Two columns: content (2 parts) and the clock column (1 part), so the
+   cards get about two-thirds of the width. The clock's rows are short
+   (bullet, title, ETA), so it doesn't need more than a third.
+   minmax(0, ...) lets a column shrink below its content's natural width
+   instead of overflowing. */
 .main {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start; /* each column is only as tall as its own content */
 }

@@ -14,7 +14,9 @@ import { GameGrid } from "./GameGrid";
 import { HeroSign } from "./HeroSign";
 import styles from "./HomePage.module.css";
 
-const CLOCK_ROWS = 5; // the current game plus the next four
+// The current game plus everything upcoming, up to a whole 10-game season.
+// The cap keeps the clock from growing without limit if the list gets long.
+const CLOCK_ROWS = 10;
 
 export function HomePage() {
   const today = new Date();
