@@ -21,9 +21,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 30% 30%,
-    color-mix(in srgb, var(--sphere) 40%, white),
+    color-mix(in srgb, var(--sphere) 40%, var(--sphere-light)),
     var(--sphere) 45%,
-    color-mix(in srgb, var(--sphere) 55%, black)
+    color-mix(in srgb, var(--sphere) 55%, var(--sphere-shade))
   );
 }
 

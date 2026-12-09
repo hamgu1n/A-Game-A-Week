@@ -9,6 +9,9 @@
   --border: #dddddd; /* light panel border */
   --muted: #666666; /* small grey labels (5.7:1 on white, passes AA) */
   --sign-divider: rgb(255 255 255 / 0.25); /* thin line inside black signs */
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.15);
+  --sphere-light: #ffffff; /* highlight mixed into the status sphere icon */
+  --sphere-shade: #000000; /* shadow mixed into it */
 
   /* Line colours: decorative only; they don't mean anything. */
   --line-red: #ee352e;
