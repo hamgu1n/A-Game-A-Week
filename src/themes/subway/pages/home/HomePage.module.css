@@ -1,0 +1,45 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 100dvh; /* dvh = visible height on mobile, minus the URL bar */
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* Two columns: content (3 parts) and the clock column (2 parts), so the
+   left side is about 60% of the width. minmax(0, ...) lets a column shrink
+   below its content's natural width instead of overflowing. */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: start; /* each column is only as tall as its own content */
+}
+
+.primary,
+.secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (max-width: 800px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
