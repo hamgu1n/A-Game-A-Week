@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { GAMES, gamesNewestFirst, getGameBySlug } from "./games";
-import { PALETTES } from "./palettes";
+import { GAMES, getGameBySlug } from "./games";
+import { parseDate } from "./schedule";
 
 // These guard the data file itself, so a typo in a new entry fails the
 // tests instead of breaking the live site.
 describe("GAMES data", () => {
-  it("has at least one game (the homepage hero needs one)", () => {
-    expect(GAMES.length).toBeGreaterThan(0);
+  it("has at least one released game (the homepage hero needs one)", () => {
+    expect(GAMES.some((g) => g.status === "released")).toBe(true);
   });
 
   it("has unique weeks and slugs", () => {
@@ -22,29 +22,23 @@ describe("GAMES data", () => {
     }
   });
 
-  it("gives every game a Page to render", () => {
+  it("uses a known status", () => {
     for (const game of GAMES) {
+      expect(["released", "upcoming"], game.slug).toContain(game.status);
+    }
+  });
+
+  it("gives every released game a Page to render", () => {
+    for (const game of GAMES.filter((g) => g.status === "released")) {
       expect(game.Page, game.slug).toBeDefined();
     }
   });
 
-  it("only overrides with palettes that exist", () => {
-    for (const game of GAMES) {
-      if (game.palette !== undefined) {
-        expect(PALETTES).toContain(game.palette);
-      }
-    }
-  });
-});
-
-describe("gamesNewestFirst", () => {
-  it("sorts by week, newest first, without changing GAMES", () => {
-    const before = [...GAMES];
-    const sorted = gamesNewestFirst();
+  it("has valid release dates that go up with the week number", () => {
+    const sorted = [...GAMES].sort((a, b) => a.week - b.week);
     for (let i = 1; i < sorted.length; i++) {
-      expect(sorted[i - 1].week).toBeGreaterThan(sorted[i].week);
+      expect(parseDate(sorted[i].releaseDate) > parseDate(sorted[i - 1].releaseDate)).toBe(true);
     }
-    expect(GAMES).toEqual(before);
   });
 });
 
