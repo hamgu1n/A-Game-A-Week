@@ -1,0 +1,13 @@
+{
+  "name": "hamguin.click",
+  "short_name": "hamguin",
+  "description": "One small browser game every week.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f3ef",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hamguin Arcade</title>
+    <title>hamguin.click · A Game a Week</title>
+    <meta name="description" content="One small browser game every week." />
+
+    <!-- Browsers that support SVG favicons use the first one; the rest fall
+         back to the PNG. Apple devices ignore both and use apple-touch-icon
+         for home-screen shortcuts. -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Colours the browser UI (e.g. the mobile address bar) to match the header. -->
+    <meta name="theme-color" content="#111111" />
   </head>
   <body>
     <div id="root"></div>
