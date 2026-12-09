@@ -1,12 +1,15 @@
 import { DoubleSide } from "three";
 import { Edges } from "@react-three/drei";
 import { toCoords, SIZE } from "../logic";
+import { PLAYERS } from "../player";
 import { useState } from "react";
 
 const SPACING = 1.2;
 const OFFSET = ((SIZE - 1) * SPACING) / 2;
 const LAYER_SPACING = SPACING * 1.5;
 const LAYER_OFFSET = ((SIZE - 1) * LAYER_SPACING) / 2;
+// The cell box is only 15% opaque, so its glow needs a boost to match the solid spheres.
+const BOX_GLOW_BOOST = 1.2;
 
 export function Cell({
   player = null,
@@ -20,18 +23,14 @@ export function Cell({
 
   const canPlay = !player && !gameOver;
   const showHover = hovered && canPlay;
-  const hoverColor = turn === "X" ? "blue" : "orange";
+  const hoverColor = PLAYERS[turn].color;
+  const markColor = PLAYERS[player]?.color ?? null;
 
-  let markColor = null;
-  if (player) {
-    markColor = player === "X" ? "blue" : "orange";
-  }
-
-  let glow = "black";
+  let glowPlayer = null;
   if (isInWinningLine) {
-    glow = markColor; // winner's color
+    glowPlayer = PLAYERS[player]; // winner's glow
   } else if (showHover) {
-    glow = hoverColor; // current player's color
+    glowPlayer = PLAYERS[turn]; // current player's glow
   }
 
   const [x, y, z] = toCoords(index);
@@ -66,8 +65,8 @@ export function Cell({
           transparent
           opacity={0.15}
           depthWrite={false}
-          emissive={showHover || isInWinningLine ? glow : "black"}
-          emissiveIntensity={1.3}
+          emissive={glowPlayer?.color ?? "black"}
+          emissiveIntensity={(glowPlayer?.glowIntensity ?? 0) * BOX_GLOW_BOOST}
           side={DoubleSide}
         />
         <Edges color={showHover ? hoverColor : "#555"} />
@@ -79,7 +78,7 @@ export function Cell({
           <meshStandardMaterial
             color={markColor}
             emissive={isInWinningLine ? markColor : ""}
-            emissiveIntensity={1}
+            emissiveIntensity={PLAYERS[player].glowIntensity}
           />
         </mesh>
       )}
