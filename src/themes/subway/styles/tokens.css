@@ -29,6 +29,7 @@
   --muted: #666666; /* small grey labels (5.7:1 on white, passes AA) */
   --sign-divider: rgb(255 255 255 / 0.25); /* thin line inside black signs */
   --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.15);
+  --backdrop: rgb(17 17 17 / 0.55); /* dims the page behind a dialog */
   --sphere-light: #ffffff; /* highlight mixed into the status sphere icon */
   --sphere-shade: #000000; /* shadow mixed into it */
 
