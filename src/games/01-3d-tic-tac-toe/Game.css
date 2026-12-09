@@ -1,0 +1,16 @@
+.scene {
+  width: 100vw;
+  height: 100vh;
+}
+
+.hud {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+}
+
+.hud p {
+  color: var(--player-color, #eee);
+  transition: color 200ms;
+}

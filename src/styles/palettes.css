@@ -1,0 +1,104 @@
+/* One block per palette. Put data-palette="name" on any element and it,
+   plus everything inside it, uses that palette, because custom properties
+   are inherited. A game card can set its own palette inside a page that
+   uses another one.
+
+   Roles:
+     --ground       page background
+     --nav          top bar tile
+     --hero         loud tile (hero, status card); also the X colour
+     --big-number   giant week number (sits on --hero)
+     --button       filled button background
+     --button-text  filled button text
+     --accent       quiet colour (links, score card); also the O colour
+     --on-*         text colour for each role. Not in the original spec;
+                    each is whichever of --text-light / --text-dark has
+                    better contrast on that background.
+
+   WCAG AA failures, flagged for adjustment before each palette's week:
+     burgundy-velvet   accent on ground 3.02 (large text only);
+                       X/O marks on --panel 1.58 / 2.60 (fail)
+     americana         big number on hero 2.33 (fail); button 3.97 and
+                       text on hero 3.96 (large text only)
+     republic-tea-house button 2.79, big number 2.18, accent on ground
+                       2.79 (all fail); text on ground 4.39 (large only) */
+
+[data-palette="burgundy-velvet"] {
+  --ground: #0b0b0d;
+  --nav: #435f87;
+  --hero: #81021f;
+  --big-number: #fdd95f;
+  --button: #fdd95f;
+  --button-text: #81021f;
+  --accent: #435f87;
+  --on-ground: var(--text-light);
+  --on-nav: var(--text-light);
+  --on-hero: var(--text-light);
+  --on-accent: var(--text-light);
+}
+
+[data-palette="americana"] {
+  --ground: #334b89;
+  --nav: #e7a72c;
+  --hero: #d13631;
+  --big-number: #e7a72c;
+  --button: #334b89;
+  --button-text: #e7a72c;
+  --accent: #e7a72c;
+  --on-ground: var(--text-light);
+  --on-nav: var(--text-dark);
+  --on-hero: var(--text-light);
+  --on-accent: var(--text-dark);
+}
+
+[data-palette="lime-teal"] {
+  --ground: #285a71;
+  --nav: #cfda5a;
+  --hero: #fce4c0;
+  --big-number: #285a71;
+  --button: #285a71;
+  --button-text: #cfda5a;
+  --accent: #cfda5a;
+  --on-ground: var(--text-light);
+  --on-nav: var(--text-dark);
+  --on-hero: var(--text-dark);
+  --on-accent: var(--text-dark);
+}
+
+[data-palette="republic-tea-house"] {
+  --ground: #28728b;
+  --nav: #c4b8ac;
+  --hero: #dc4441;
+  --big-number: #c4b8ac;
+  --button: #28728b;
+  --button-text: #c4b8ac;
+  --accent: #c4b8ac;
+  --on-ground: var(--text-light);
+  --on-nav: var(--text-dark);
+  --on-hero: var(--text-dark);
+  --on-accent: var(--text-dark);
+}
+
+[data-palette="neon-ink"] {
+  --ground: #14151b;
+  --nav: #5e918a;
+  --hero: #fc3e57;
+  --big-number: #14151b;
+  --button: #14151b;
+  --button-text: #fc3e57;
+  --accent: #5e918a;
+  --on-ground: var(--text-light);
+  --on-nav: var(--text-dark);
+  --on-hero: var(--text-dark);
+  --on-accent: var(--text-dark);
+}
+
+/* Player mark colours default to the palette (X loud, O quiet). This is a
+   separate rule so a game can override just these two, e.g. to match its
+   3D sphere colours, without redefining the palette. It must match every
+   [data-palette] element so a nested palette recomputes them from its own
+   --hero / --accent instead of inheriting the parent's. */
+[data-palette] {
+  --x-color: var(--hero);
+  --o-color: var(--accent);
+}

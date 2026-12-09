@@ -1,0 +1,26 @@
+/* Shared design tokens: the same on every page, whatever the palette.
+   Components use these names, never raw values. */
+:root {
+  /* Core colours */
+  --ink: #14151b; /* homepage background, and dark text */
+  --cream: #fce4c0; /* background for reading-heavy pages */
+  --text-light: #e9e7e1; /* text on dark backgrounds */
+  --text-dark: #14151b; /* text on light backgrounds */
+  --panel: #1b1c24; /* raised panel on dark backgrounds */
+  --muted: #8b8d96; /* secondary text */
+
+  /* Shape */
+  --radius-tile: 28px; /* chunky tiles (spec: 24–32px) */
+  --radius-tile-sm: 20px; /* small tiles nested inside big ones */
+  --radius-pill: 999px; /* any value larger than half the height gives a pill */
+
+  /* Spacing */
+  --gap: 10px; /* between tiles (spec: 8–12px) */
+  --pad-tile: 24px; /* inside tiles */
+
+  /* Type */
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking-mono: 1px;
+}
