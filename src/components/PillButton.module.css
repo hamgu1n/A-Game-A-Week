@@ -1,0 +1,36 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  /* Both variants have a 2px border (transparent on filled) so they're the
+     same size when placed side by side. */
+  border: 2px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms, filter 120ms;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.pill:active {
+  transform: translateY(0);
+}
+
+.filled {
+  background: var(--button);
+  color: var(--button-text);
+}
+
+.outline {
+  background: transparent;
+  border-color: currentColor; /* border follows whatever text colour it inherits */
+}

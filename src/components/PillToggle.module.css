@@ -1,0 +1,21 @@
+.toggle {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--muted);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+
+.toggle:hover {
+  border-color: var(--text-light);
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
