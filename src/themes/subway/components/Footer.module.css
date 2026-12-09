@@ -14,8 +14,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--sign-text);
+  color: var(--sign-bg);
   font-size: 13px;
   font-weight: 700;
 }

@@ -26,11 +26,11 @@
 
 .outline {
   background: transparent;
-  color: var(--ink);
-  border-color: var(--ink);
+  color: var(--page-text);
+  border-color: var(--page-text);
 }
 
 .white {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--sign-text);
+  color: var(--sign-bg);
 }

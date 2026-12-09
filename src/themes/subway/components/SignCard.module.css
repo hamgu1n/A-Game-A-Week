@@ -1,13 +1,16 @@
 .sign {
   position: relative; /* anchors the ::before rule below */
   display: block;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--sign-bg);
+  color: var(--sign-text);
   border-radius: var(--radius);
   /* Extra top padding so content starts below the white rule. */
   padding: calc(var(--rule-inset) + var(--rule-width) + var(--space-4)) var(--space-5)
     var(--space-5);
   text-decoration: none;
+  /* Inset shadow = a 1px outline that doesn't change the size. Transparent
+     in light mode; visible in dark mode where the page is nearly black. */
+  box-shadow: inset 0 0 0 1px var(--sign-outline);
 }
 
 /* The signature detail: a thin white line a few pixels below the top edge,
@@ -20,5 +23,5 @@
   left: 0;
   right: 0;
   height: var(--rule-width);
-  background: var(--white);
+  background: var(--sign-text);
 }

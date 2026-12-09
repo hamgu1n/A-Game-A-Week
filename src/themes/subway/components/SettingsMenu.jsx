@@ -1,8 +1,11 @@
 import { useId, useState } from "react";
-import { isHighContrast, setHighContrast } from "../contrast";
+import { THEMES, getTheme, isHighContrast, setHighContrast, setTheme } from "../preferences";
 import styles from "./SettingsMenu.module.css";
 
-// Gear button that opens a small menu with the high-contrast switch.
+const THEME_LABELS = { system: "System", light: "Light", dark: "Dark" };
+
+// Gear button that opens a small menu with the theme choice and the
+// high-contrast switch.
 //
 // Uses the browser's built-in popover (the `popover` attribute plus
 // `popoverTarget` on the button): clicking outside or pressing Esc closes
@@ -11,10 +14,16 @@ import styles from "./SettingsMenu.module.css";
 export function SettingsMenu() {
   const id = useId(); // unique id per instance, links the button to its menu
   const [high, setHigh] = useState(isHighContrast);
+  const [theme, setThemeState] = useState(getTheme);
 
-  function handleChange(event) {
+  function handleContrastChange(event) {
     setHighContrast(event.target.checked);
     setHigh(event.target.checked);
+  }
+
+  function handleThemeChange(event) {
+    setTheme(event.target.value);
+    setThemeState(event.target.value);
   }
 
   return (
@@ -27,8 +36,29 @@ export function SettingsMenu() {
       </button>
       <div id={id} popover="auto" className={styles.menu}>
         <p className={`mono-label ${styles.heading}`}>Settings</p>
+
+        {/* fieldset + legend groups the radios, so screen readers announce
+            "Theme" along with each option. */}
+        <fieldset className={styles.themes}>
+          <legend className={styles.legend}>Theme</legend>
+          <div className={styles.segmented}>
+            {THEMES.map((value) => (
+              <label key={value} className={styles.segment}>
+                <input
+                  type="radio"
+                  name={`${id}-theme`}
+                  value={value}
+                  checked={theme === value}
+                  onChange={handleThemeChange}
+                />
+                <span>{THEME_LABELS[value]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <label className={styles.option}>
-          <input type="checkbox" checked={high} onChange={handleChange} />
+          <input type="checkbox" checked={high} onChange={handleContrastChange} />
           <span>
             <strong>High contrast</strong>
             <span className={styles.hint}>Darker text and outlines where colours are faint.</span>

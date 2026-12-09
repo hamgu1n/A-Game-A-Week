@@ -13,8 +13,8 @@
   padding-top: calc(var(--rule-inset) + var(--rule-width) + var(--space-3));
   padding-bottom: var(--space-3);
   /* Toggle buttons inside the header draw white-on-black (see ToggleButton). */
-  --toggle-fg: var(--white);
-  --toggle-bg: var(--ink);
+  --toggle-fg: var(--sign-text);
+  --toggle-bg: var(--sign-bg);
 }
 
 .start,
