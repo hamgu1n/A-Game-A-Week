@@ -1,0 +1,63 @@
+/* Small reset plus site-wide defaults. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding and borders count inside width */
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus everywhere; mouse clicks don't trigger it. */
+:focus-visible {
+  outline: 3px solid var(--text-light);
+  outline-offset: 3px;
+}
+
+/* Small uppercase labels: "WEEK 01", "MOVE 7", "THIS WEEK". */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+/* Hides text visually but keeps it for screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

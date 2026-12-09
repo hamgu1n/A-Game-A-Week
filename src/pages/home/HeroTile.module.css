@@ -1,0 +1,58 @@
+/* Named grid areas: the label runs across the top, then the giant number
+   sits beside the text. On narrow screens the areas stack instead. */
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "label  label"
+    "number body";
+  align-items: end;
+  column-gap: 32px;
+  padding: 32px;
+}
+
+.label {
+  grid-area: label;
+}
+
+.number {
+  grid-area: number;
+  font-family: var(--font-display);
+  /* clamp(min, preferred, max): grows with the viewport width but never
+     below 7rem or above 16rem. */
+  font-size: clamp(7rem, 22vw, 16rem);
+  line-height: 0.8; /* the font's default spacing leaves a big gap below the digits */
+  letter-spacing: -0.04em;
+  color: var(--big-number);
+}
+
+.body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+}
+
+.blurb {
+  max-width: 40ch; /* about 40 characters per line keeps it readable */
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "label"
+      "number"
+      "body";
+    row-gap: 16px;
+    padding: var(--pad-tile);
+  }
+}

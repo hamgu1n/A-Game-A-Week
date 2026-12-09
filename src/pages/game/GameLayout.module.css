@@ -1,0 +1,35 @@
+.page {
+  min-height: 100dvh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--ground);
+  color: var(--on-ground);
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  /* Stage takes the rest, sidebar a fixed 290px, so the stage is about
+     2/3 of the width on a laptop screen.
+     minmax(0, 1fr) rather than plain 1fr: a grid column won't normally
+     shrink below its content's width, and a <canvas> reports a large
+     width. The 0 minimum lets the stage shrink, so the canvas can't push
+     the sidebar off the screen. */
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: var(--gap);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Under 800px: one column, so the sidebar drops below the stage. */
+@media (max-width: 800px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

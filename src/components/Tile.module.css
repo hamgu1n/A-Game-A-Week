@@ -1,0 +1,25 @@
+.tile {
+  border-radius: var(--radius-tile);
+  padding: var(--pad-tile);
+}
+
+/* Each tone pairs a background with its matching readable text colour. */
+.panel {
+  background: var(--panel);
+  color: var(--text-light);
+}
+
+.hero {
+  background: var(--hero);
+  color: var(--on-hero);
+}
+
+.accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav {
+  background: var(--nav);
+  color: var(--on-nav);
+}

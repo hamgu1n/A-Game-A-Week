@@ -2,6 +2,7 @@ import { useState } from "react";
 import { currentPlayer, emptyBoard, findWin, isLegalMove, play } from "./logic";
 import { Cell } from "./components/Cell";
 import { PLAYERS } from "./player";
+import "./Game.css";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 

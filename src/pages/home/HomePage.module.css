@@ -1,0 +1,16 @@
+.page {
+  min-height: 100dvh; /* dvh = visible height on mobile, minus the URL bar */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  background: var(--ink);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}

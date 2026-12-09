@@ -1,0 +1,27 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.heading {
+  color: var(--muted);
+  padding-left: 8px;
+}
+
+/* auto-fill + minmax: fit as many columns of at least 220px as the width
+   allows and share the leftover space between them. Responsive with no
+   media query. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--gap);
+}
+
+.grid > li {
+  display: flex; /* lets each card stretch to the full row height */
+}

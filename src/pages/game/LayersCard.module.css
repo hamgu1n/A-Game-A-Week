@@ -1,0 +1,60 @@
+.card {
+  padding: 18px 20px 20px;
+}
+
+.heading {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Layers in a 2-column grid: 4 layers become 2×2, reading L4 → L1. A single
+   stacked column of four 4×4 grids would make the card very tall. */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 12px;
+}
+
+.layer {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 3px;
+}
+
+.cell {
+  aspect-ratio: 1; /* square cells at whatever width the column gives them */
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.06);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.x {
+  color: var(--x-color);
+}
+
+.o {
+  color: var(--o-color);
+}
+
+/* currentColor is the cell's text colour, i.e. the mark's colour, so a
+   highlighted X gets an X-tinted background and an O an O-tinted one
+   with a single rule. */
+.highlight {
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.caption {
+  font-size: 10px;
+  color: var(--muted);
+}

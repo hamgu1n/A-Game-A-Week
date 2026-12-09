@@ -1,0 +1,64 @@
+.stage {
+  /* position: relative makes this the reference box for the absolutely
+     positioned slot, label and toggles inside it. */
+  position: relative;
+  min-height: min(72vh, 680px);
+  border-radius: var(--radius-tile);
+  background: var(--panel);
+  overflow: hidden; /* clips the game's canvas to the rounded corners */
+}
+
+/* The slot covers the whole stage (inset: 0 = top/right/bottom/left 0).
+   A react-three-fiber <Canvas> sizes itself to its parent, so it fills
+   the stage with no extra CSS. */
+.slot {
+  position: absolute;
+  inset: 0;
+}
+
+.label {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  color: var(--muted);
+  /* Clicks and drags pass through the label to the canvas below. */
+  pointer-events: none;
+}
+
+.toggles {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* The row is full-width but mostly empty. Let drags on the empty part
+     reach the canvas, but keep the buttons themselves clickable. */
+  pointer-events: none;
+}
+
+.toggles > * {
+  pointer-events: auto;
+}
+
+.empty {
+  position: absolute;
+  inset: 56px 20px 72px; /* top, sides, bottom: clear of the label and toggles */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius-tile-sm);
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+}
+
+@media (max-width: 800px) {
+  .stage {
+    min-height: 60vh;
+  }
+}
