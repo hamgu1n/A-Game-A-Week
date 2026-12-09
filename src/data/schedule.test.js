@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { currentGame, daysBetween, etaLabel, parseDate, upcomingGames } from "./schedule";
+import {
+  currentGame,
+  daysBetween,
+  etaLabel,
+  parseDate,
+  tickerMessages,
+  upcomingGames,
+} from "./schedule";
 
 describe("parseDate", () => {
   it("gives local midnight on the right day", () => {
@@ -66,5 +73,35 @@ describe("upcomingGames", () => {
     const before = games.map((g) => g.week);
     expect(upcomingGames(games).map((g) => g.week)).toEqual([3, 4]);
     expect(games.map((g) => g.week)).toEqual(before);
+  });
+});
+
+describe("tickerMessages", () => {
+  const today = new Date(2026, 11, 9);
+  const schedule = [
+    { week: 1, title: "One", status: "released", releaseDate: "2026-12-07" },
+    { week: 2, title: "Two", status: "upcoming", releaseDate: "2026-12-14" },
+    { week: 3, title: "Three", status: "upcoming", releaseDate: "2026-12-21" },
+    { week: 4, title: "Four", status: "upcoming", releaseDate: "2026-12-28" },
+    { week: 5, title: "Five", status: "upcoming", releaseDate: "2027-01-04" },
+  ];
+
+  it("leads with the current game, then the next few releases", () => {
+    expect(tickerMessages(schedule, today)).toEqual([
+      "Now playing · Week 01 · One",
+      "Week 02 · Two · in 5 days",
+      "Week 03 · Three · in 12 days",
+      "Week 04 · Four · in 3 wks",
+      "A new game every week",
+    ]);
+  });
+
+  it("says when an upcoming game is late", () => {
+    const late = [{ week: 2, title: "Two", status: "upcoming", releaseDate: "2026-12-01" }];
+    expect(tickerMessages(late, today)).toContain("Week 02 · Two · delayed");
+  });
+
+  it("still has something to show with no games", () => {
+    expect(tickerMessages([], today)).toEqual(["A new game every week"]);
   });
 });
