@@ -1,0 +1,93 @@
+/* Fills the stage, with padding to keep clear of the label and toggles at
+   the top and the hint at the bottom. container-type makes the board a
+   size container so the layout below can respond to the STAGE's width
+   (which changes with the sidebar) rather than the whole window's. */
+.board {
+  container-type: inline-size;
+  height: 100%;
+  overflow-y: auto;
+  padding: 72px var(--space-5) 56px;
+  display: grid;
+  place-items: center;
+}
+
+/* Four layers in a row... */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  width: min(100%, 960px);
+}
+
+/* ...or 2×2 when the stage is narrow, so the cells stay big enough to tap. */
+@container (max-width: 620px) {
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.caption {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 4px;
+}
+
+.cell {
+  aspect-ratio: 1; /* square cells at whatever width the column gives them */
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+/* Hover preview in the current player's colour, only on cells you can play. */
+.cell:not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--turn-color) 22%, transparent);
+  border-color: var(--turn-color);
+}
+
+.cell[aria-disabled="true"] {
+  cursor: default;
+}
+
+.disc {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  /* Dark ring in high-contrast mode (see --mark-outline in tokens.css). */
+  box-shadow: 0 0 0 1.5px var(--mark-outline);
+}
+
+.x .disc {
+  background: var(--x-color);
+}
+
+.o .disc {
+  background: var(--o-color);
+}
+
+/* Winning line: tinted and outlined in the winner's colour. */
+.winning.x {
+  background: color-mix(in srgb, var(--x-color) 25%, transparent);
+  border: 2px solid var(--x-color);
+}
+
+.winning.o {
+  background: color-mix(in srgb, var(--o-color) 25%, transparent);
+  border: 2px solid var(--o-color);
+}

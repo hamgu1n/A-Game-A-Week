@@ -1,0 +1,65 @@
+.dialog {
+  width: min(560px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-6));
+  padding: 0; /* the inner wrapper has the padding, see handleClick */
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--surface-text);
+  box-shadow: var(--shadow-popover);
+}
+
+/* ::backdrop is the layer the browser draws behind a modal dialog. */
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+/* Black sign strip across the top, with the signature white rule. */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: calc(var(--rule-inset) + var(--rule-width) + var(--space-3)) var(--space-5)
+    var(--space-3);
+  background: var(--sign-bg);
+  color: var(--sign-text);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  top: var(--rule-inset);
+  left: 0;
+  right: 0;
+  height: var(--rule-width);
+  background: var(--sign-text);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+}
+
+.close {
+  background: none;
+  border: none;
+  padding: var(--space-1);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Only the body scrolls, so the title and ✕ stay visible on long rules. */
+.body {
+  overflow-y: auto;
+  padding: var(--space-5);
+}
