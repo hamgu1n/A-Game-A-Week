@@ -1,8 +1,8 @@
-/* margin-top: auto pushes the buttons to the bottom of the sidebar when the
-   sidebar is taller than its cards. */
-.actions {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* Full-page placeholder in the game's colours while its code downloads. */
+.loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
+  color: var(--on-ground);
 }

@@ -1,0 +1,8 @@
+/* margin-top: auto pushes the buttons to the bottom of the sidebar when the
+   sidebar is taller than its cards. */
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
