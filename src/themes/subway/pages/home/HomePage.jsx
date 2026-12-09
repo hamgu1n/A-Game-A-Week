@@ -31,7 +31,6 @@ export function HomePage() {
       label: current.title,
       value: "NOW",
       highlight: true,
-      blink: true,
     },
     ...upcoming.map((g) => ({
       id: g.slug,
