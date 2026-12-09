@@ -18,7 +18,7 @@ export function ComingSoon({ game }) {
         <Bullet week={game.week} size={56} />
         <h1 className={styles.title}>{game.title}</h1>
       </div>
-      <p className={styles.lead}>This station doesn't exist yet.</p>
+      <p className={styles.lead}>This stop doesn't exist yet.</p>
       <p>{game.blurb}</p>
       <hr className={styles.divider} />
       <p className={`mono-label ${styles.eta}`}>
