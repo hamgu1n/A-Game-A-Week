@@ -33,6 +33,6 @@
   transition: transform 150ms;
 }
 
-.link:hover .arrow {
+.card:hover .arrow {
   transform: translateX(3px);
 }
