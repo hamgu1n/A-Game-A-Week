@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# A newer push to the same branch cancels the run that's still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      # npm ci installs exactly what package-lock.json says, and fails if the
+      # lockfile and package.json disagree.
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # "vitest run" runs once and exits; plain "vitest" would wait in watch mode.
+      - name: Test
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
