@@ -4,12 +4,13 @@ import styles from "./Ticker.module.css";
 // Amber LED-style strip with messages scrolling right to left.
 //
 // messages: array of strings
+// onClose:  optional; adds a ✕ on the right that calls it
 //
 // Accessibility: moving content that runs for more than 5 seconds needs a
 // way to stop it (WCAG 2.2.2), hence the pause button. It also pauses on
 // hover and keyboard focus, and doesn't move at all when the OS "reduce
 // motion" setting is on.
-export function Ticker({ messages }) {
+export function Ticker({ messages, onClose }) {
   const [paused, setPaused] = useState(false);
 
   // Scroll speed stays roughly constant however much text there is:
@@ -40,6 +41,13 @@ export function Ticker({ messages }) {
           <MessageList messages={messages} copy />
         </div>
       </div>
+
+      {onClose && (
+        <button type="button" className={styles.close} onClick={onClose}>
+          <span aria-hidden="true">✕</span>
+          <span className="visually-hidden">Hide ticker</span>
+        </button>
+      )}
     </section>
   );
 }
