@@ -59,6 +59,7 @@ export function HomePage() {
             <a href="#games">Games</a>
             <Link to="/about">About</Link>
             <Link to="/devlog">Devlog</Link>
+            <Link to="/components">Components</Link>
           </nav>
         }
       />
