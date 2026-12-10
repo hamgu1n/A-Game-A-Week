@@ -3,7 +3,7 @@ import { Link } from "react-router";
 // build with a content hash in the name, so browsers can cache it forever
 // and still get the new version when the file changes.
 import logoOnDark from "../../../../assets/logo-on-dark.svg";
-import { SITE_NAME } from "../../../../config";
+import { SHOW_DEV_PAGES, SITE_NAME } from "../../../../config";
 import { GAMES } from "../../../../data/games";
 import { currentGame, etaLabel, formatDay, upcomingGames } from "../../../../data/schedule";
 import { CountdownClock } from "../../components/CountdownClock";
@@ -59,6 +59,7 @@ export function HomePage() {
             <a href="#games">Games</a>
             <Link to="/about">About</Link>
             <Link to="/devlog">Devlog</Link>
+            {SHOW_DEV_PAGES && <Link to="/components">Components</Link>}
           </nav>
         }
       />

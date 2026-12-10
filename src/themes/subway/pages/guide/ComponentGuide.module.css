@@ -1,0 +1,235 @@
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 100dvh;
+}
+
+/* ---- Header ---- */
+
+.headerStart {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.back {
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ---- Layout ---- */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 900px;
+}
+
+.ideas {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Section links stay at the top while you scroll the long page. */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  background: var(--page-bg);
+  font-weight: 700;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-top: 56px; /* clears the sticky section links */
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sectionTitle {
+  font-size: 28px;
+  letter-spacing: var(--tracking-tight);
+}
+
+.sectionIntro {
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* Entries flow into as many ~460px columns as fit. auto-fill + minmax is
+   the "responsive grid with no media queries" pattern. min(460px, 100%)
+   stops a column from being wider than a phone screen. */
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* ---- Foundations ---- */
+
+.foundation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.foundationTitle {
+  font-size: 20px;
+}
+
+.swatches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-2);
+}
+
+.lineSwatch {
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.tokens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+
+.token {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.chip {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--surface-border);
+}
+
+.job {
+  display: block;
+  color: var(--muted);
+}
+
+.sansSample {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+}
+
+.spacing {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 13px;
+}
+
+.spacing li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spaceBar {
+  height: 12px;
+  background: var(--line-blue);
+  border-radius: 2px;
+}
+
+/* ---- Demo helpers ---- */
+
+.wide {
+  width: 100%;
+}
+
+.narrow {
+  width: min(420px, 100%);
+}
+
+.demoSign {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.demoSignTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.demoInlineSign {
+  padding: calc(var(--rule-inset) + var(--rule-width) + var(--space-3)) var(--space-3)
+    var(--space-3);
+}
+
+.demoPanel {
+  width: 100%;
+}
+
+.state {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The real Stage is up to 72% of the screen tall; the demo doesn't need to
+   be. (Stage renders a <section>, and its class name is private to its own
+   CSS module, so this reaches it by element.) */
+.stageDemo {
+  width: 100%;
+}
+
+.stageDemo > section {
+  min-height: 300px;
+}
