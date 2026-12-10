@@ -1,30 +1,11 @@
-import { Cell } from "./components/Cell";
 import "./Game.css";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import { Board } from "./Board";
 
 // How far apart the layers sit: normal, and with "Spread layers" on.
 const LAYER_SPACING = 1.8;
 const SPREAD_LAYER_SPACING = 3;
-
-export function Board({ board, onCellClick, turn, gameOver, winningLine, layerSpacing }) {
-  return (
-    <>
-      {board.map((value, index) => (
-        <Cell
-          key={index}
-          index={index}
-          turn={turn}
-          player={value}
-          gameOver={gameOver}
-          isInWinningLine={winningLine.includes(index)}
-          layerSpacing={layerSpacing}
-          onClick={() => onCellClick(index)}
-        />
-      ))}
-    </>
-  );
-}
 
 // The 3D view only. It holds no game state: the page owns the state (see
 // TicTacToePage.jsx) and passes it in, so the sidebar and this view always
