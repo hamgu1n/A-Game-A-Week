@@ -1,11 +1,19 @@
 import { useId, useState } from "react";
-import { THEMES, getTheme, isHighContrast, setHighContrast, setTheme } from "../preferences";
+import {
+  THEMES,
+  getTheme,
+  isHighContrast,
+  setHighContrast,
+  setTheme,
+  setTickerOn,
+} from "../preferences";
+import { useShowTicker } from "../useShowTicker";
 import styles from "./SettingsMenu.module.css";
 
 const THEME_LABELS = { system: "System", light: "Light", dark: "Dark" };
 
-// Gear button that opens a small menu with the theme choice and the
-// high-contrast switch.
+// Gear button that opens a small menu with the theme choice, the
+// high-contrast switch, and the homepage ticker switch.
 //
 // Uses the browser's built-in popover (the `popover` attribute plus
 // `popoverTarget` on the button): clicking outside or pressing Esc closes
@@ -15,6 +23,9 @@ export function SettingsMenu() {
   const id = useId(); // unique id per instance, links the button to its menu
   const [high, setHigh] = useState(isHighContrast);
   const [theme, setThemeState] = useState(getTheme);
+  // Not useState: the ticker's own ✕ can also change this, and the hook
+  // keeps the checkbox in step when it does.
+  const showTicker = useShowTicker();
 
   function handleContrastChange(event) {
     setHighContrast(event.target.checked);
@@ -62,6 +73,18 @@ export function SettingsMenu() {
           <span>
             <strong>High contrast</strong>
             <span className={styles.hint}>Darker text and outlines where colours are faint.</span>
+          </span>
+        </label>
+
+        <label className={styles.option}>
+          <input
+            type="checkbox"
+            checked={showTicker}
+            onChange={(event) => setTickerOn(event.target.checked)}
+          />
+          <span>
+            <strong>Ticker</strong>
+            <span className={styles.hint}>The scrolling updates strip on the homepage.</span>
           </span>
         </label>
       </div>
