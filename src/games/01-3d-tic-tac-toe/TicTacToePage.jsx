@@ -10,7 +10,7 @@ import { GameLayout } from "../../themes/subway/pages/game/GameLayout";
 import { LayerMaps } from "../../themes/subway/pages/game/LayerMaps";
 import { Stage } from "../../themes/subway/pages/game/Stage";
 import { StatusCard } from "../../themes/subway/pages/game/StatusCard";
-import { FlatBoard } from "./FlatBoard";
+import { FlatBoard } from "./components/FlatBoard";
 import Game from "./Game";
 import { LINES, SIZE } from "./logic";
 import { PLAYERS } from "./player";

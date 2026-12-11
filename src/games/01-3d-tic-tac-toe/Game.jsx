@@ -1,7 +1,7 @@
 import "./Game.css";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Board } from "./Board";
+import { Board } from "./components/Board";
 
 // How far apart the layers sit: normal, and with "Spread layers" on.
 const LAYER_SPACING = 1.8;
