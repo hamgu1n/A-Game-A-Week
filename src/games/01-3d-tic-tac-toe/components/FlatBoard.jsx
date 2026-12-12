@@ -1,5 +1,5 @@
-import { SIZE, toIndex } from "./logic";
-import { PLAYERS } from "./player";
+import { SIZE, toIndex } from "../logic";
+import { PLAYERS } from "../player";
 import styles from "./FlatBoard.module.css";
 
 // 2D view: every layer as a flat grid, side by side, bottom layer first.
