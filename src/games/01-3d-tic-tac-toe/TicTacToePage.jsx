@@ -27,18 +27,36 @@ const MARK_COLORS = { X: PLAYERS.X.color, O: PLAYERS.O.color };
 export default function TicTacToePage({ game }) {
   // useReducer(reducer, arg, init): React calls init(arg) once for the
   // first state, instead of building a new empty board on every render.
-  const [session, dispatch] = useReducer(sessionReducer, undefined, initialSession);
+  const [session, dispatch] = useReducer(
+    sessionReducer,
+    undefined,
+    initialSession,
+  );
   const info = describeBoard(session.board);
 
   // View settings for the toggle row.
-  const [view, setView] = useState({ rotate: false, spread: false, flat: false });
+  const [view, setView] = useState({
+    rotate: false,
+    spread: false,
+    flat: false,
+  });
   const [soundOn, setSoundOn] = useState(true);
   const [rulesOpen, setRulesOpen] = useState(false);
 
   // Rotate and Spread only affect the 3D cube, so they're disabled in 2D.
   const toggles = [
-    { id: "rotate", label: "Rotate", pressed: view.rotate, disabled: view.flat },
-    { id: "spread", label: "Spread layers", pressed: view.spread, disabled: view.flat },
+    {
+      id: "rotate",
+      label: "Rotate",
+      pressed: view.rotate,
+      disabled: view.flat,
+    },
+    {
+      id: "spread",
+      label: "Spread layers",
+      pressed: view.spread,
+      disabled: view.flat,
+    },
     { id: "flat", label: "2D view", pressed: view.flat },
   ];
 
@@ -72,7 +90,11 @@ export default function TicTacToePage({ game }) {
             onToggleSound={() => setSoundOn((on) => !on)}
             onOpenRules={() => setRulesOpen(true)}
           />
-          <Dialog open={rulesOpen} onClose={() => setRulesOpen(false)} title="How to play">
+          <Dialog
+            open={rulesOpen}
+            onClose={() => setRulesOpen(false)}
+            title="How to play"
+          >
             <Rules />
           </Dialog>
         </>
@@ -91,7 +113,11 @@ export default function TicTacToePage({ game }) {
           {view.flat ? (
             <FlatBoard {...boardProps} />
           ) : (
-            <Game {...boardProps} autoRotate={view.rotate} spreadLayers={view.spread} />
+            <Game
+              {...boardProps}
+              autoRotate={view.rotate}
+              spreadLayers={view.spread}
+            />
           )}
         </Stage>
       }
@@ -110,7 +136,8 @@ export default function TicTacToePage({ game }) {
           </Notice>
           <div className={styles.actions}>
             <Button onClick={() => dispatch({ type: "reset" })}>
-              {info.gameOver ? "Play again" : "Restart"} <span aria-hidden="true">→</span>
+              {info.gameOver ? "Play again" : "Restart"}{" "}
+              <span aria-hidden="true">→</span>
             </Button>
             <Button variant="outline" to="/">
               All games
@@ -135,7 +162,11 @@ function statusText({ winner, isDraw, turn, moveCount, gameOver }) {
     };
   }
   if (isDraw) {
-    return { label, title: "Draw", detail: "The cube is full and nobody got four." };
+    return {
+      label,
+      title: "Draw",
+      detail: "The cube is full and nobody got four.",
+    };
   }
   return {
     label,

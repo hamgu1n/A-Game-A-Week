@@ -1,7 +1,14 @@
 // A play session: the current board plus the running score across games.
 // The page passes sessionReducer to React's useReducer. It's a plain function
 // with no React in it, so it can be tested directly (see session.test.js).
-import { SIZE, currentPlayer, emptyBoard, findWin, isLegalMove, play } from "./logic";
+import {
+  SIZE,
+  currentPlayer,
+  emptyBoard,
+  findWin,
+  isLegalMove,
+  play,
+} from "./logic";
 
 export function initialSession() {
   return { board: emptyBoard(), score: { X: 0, O: 0 } };
