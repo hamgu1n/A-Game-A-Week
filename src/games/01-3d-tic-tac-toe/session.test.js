@@ -4,13 +4,18 @@ import { describeBoard, initialSession, sessionReducer } from "./session";
 
 // Plays a list of cell indexes in order, X first.
 function playAll(indexes, state = initialSession()) {
-  return indexes.reduce((s, index) => sessionReducer(s, { type: "play", index }), state);
+  return indexes.reduce(
+    (s, index) => sessionReducer(s, { type: "play", index }),
+    state,
+  );
 }
 
 // X fills the pillar at (0,0); O plays along the pillar at (1,0) in between.
 const xPillar = Array.from({ length: SIZE }, (_, z) => toIndex(0, 0, z));
 const oMoves = Array.from({ length: SIZE - 1 }, (_, z) => toIndex(1, 0, z));
-const xWinsMoves = xPillar.flatMap((x, i) => (i < oMoves.length ? [x, oMoves[i]] : [x]));
+const xWinsMoves = xPillar.flatMap((x, i) =>
+  i < oMoves.length ? [x, oMoves[i]] : [x],
+);
 
 describe("sessionReducer", () => {
   it("places the current player's mark", () => {
@@ -30,7 +35,10 @@ describe("sessionReducer", () => {
 
   it("ignores moves after a win, so the score can't double-count", () => {
     const won = playAll(xWinsMoves);
-    const after = sessionReducer(won, { type: "play", index: toIndex(3, 3, 3) });
+    const after = sessionReducer(won, {
+      type: "play",
+      index: toIndex(3, 3, 3),
+    });
     expect(after).toBe(won);
   });
 
@@ -49,7 +57,12 @@ describe("sessionReducer", () => {
 describe("describeBoard", () => {
   it("describes a fresh board", () => {
     const info = describeBoard(initialSession().board);
-    expect(info).toMatchObject({ turn: "X", winner: null, gameOver: false, moveCount: 0 });
+    expect(info).toMatchObject({
+      turn: "X",
+      winner: null,
+      gameOver: false,
+      moveCount: 0,
+    });
   });
 
   it("reports the winner and the winning line", () => {
